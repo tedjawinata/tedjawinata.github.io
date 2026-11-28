@@ -1,242 +1,337 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Hi, Galuh Kresnadian Tedjawinata</title>
-    <style>
-      :root {
-        --bg: #050505;
-        --card: #121212;
-        --accent: #00ff88; /* Hijau neon yang fresh */
-        --text: #ececec;
-        --text-dim: #999;
-      }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galuh Kresnadian Tedjawinata — Computational Designer</title>
+<meta name="description" content="Computational designer, tensile structures, lecturer and researcher at UNPAR. Architecture through code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --panel:#0d110f; --line:#1c2a22; --text:#d9f5e6; --muted:#7fa592;
+    --accent:#00ff88; --accent2:#00b865;
+    --font:"VT323","Courier New",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:22px/1.5 var(--font);letter-spacing:.02em;text-shadow:0 0 6px rgba(0,255,136,.18)}
+  /* CRT / VHS scanlines */
+  body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px);
+    mix-blend-mode:multiply}
+  .cursor{display:inline-block;width:.5em;height:.85em;margin-left:.12em;background:var(--accent);vertical-align:-.08em;animation:blink 1s steps(1) infinite;box-shadow:0 0 12px var(--accent)}
+  @keyframes blink{50%{opacity:0}}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  /* glow backdrop */
+  /* video background */
+  .bg-video{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg);pointer-events:none}
+  .bg-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:radial-gradient(600px 400px at 15% 0%,rgba(0,255,136,.10),transparent 70%),
+               radial-gradient(700px 500px at 90% 10%,rgba(0,255,136,.06),transparent 70%),
+               rgba(3,6,4,.58);}
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(5,8,6,.75);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font-weight:700;letter-spacing:.02em}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:20px;color:var(--muted)}
+  nav ul a::before{content:"./";color:var(--accent2)}
+  nav ul a:hover{color:var(--text)}
+  @media(max-width:640px){nav ul{display:none}}
 
-      body {
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        background-color: var(--bg);
-        color: var(--text);
-        max-width: 700px;
-        margin: 0 auto;
-        padding: 60px 24px;
-        line-height: 1.6;
-      }
+  header.hero{padding:110px 0 80px}
+  .eyebrow{font:20px/1 var(--font);color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+  .eyebrow::before{content:"> ";}
+  h1{font-weight:400;font-size:clamp(46px,8.5vw,96px);line-height:.98;letter-spacing:0;margin:22px 0}
+  h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 18px rgba(0,255,136,.55)}
+  .tagline{font-size:26px;color:var(--muted);max-width:640px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .chip{padding:7px 16px;border:1px solid var(--line);border-radius:6px;font-size:20px;color:var(--muted);transition:.2s}
+  .chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
 
-      h1 { font-size: 2.8rem; margin-bottom: 8px; letter-spacing: -1px; }
-      .nickname { color: var(--accent); }
-      
-      .tagline { 
-        font-size: 1.2rem; 
-        color: var(--text-dim); 
-        margin-bottom: 20px;
-      }
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  h2{font:400 22px/1 var(--font);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:30px;text-shadow:0 0 10px rgba(0,255,136,.5)}
+  h2::before{content:"## ";opacity:.6}
+  .lead{font-size:clamp(26px,3.4vw,36px);line-height:1.3;max-width:820px}
+  .lead b{color:var(--accent)}
 
-      .social-links-top {
-        display: flex;
-        gap: 12px;
-        margin-bottom: 40px;
-        flex-wrap: wrap;
-      }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;transition:.25s;display:block}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 30px -12px rgba(0,255,136,.5)}
+  .card .tag{font:400 18px var(--font);color:var(--accent2);margin-bottom:10px;display:block;letter-spacing:.08em}
+  .card h3{font-weight:400;font-size:28px;line-height:1.1;margin-bottom:6px}
+  .card p{font-size:21px;color:var(--muted)}
+  .card .go{display:inline-block;margin-top:14px;font-size:20px;color:var(--accent)}
 
-      .bento-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+  .do li{list-style:none;padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;font-size:28px}
+  .do li span{font:400 20px var(--font);color:var(--accent);padding-top:6px}
 
-      .card {
-        background: var(--card);
-        border: 1px solid #222;
-        border-radius: 20px;
-        padding: 28px;
-        transition: all 0.3s ease;
-      }
+  .contact{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+  .btn{padding:12px 24px;border-radius:6px;font-size:24px;transition:.2s}
+  .btn.primary{background:var(--accent);color:#031208;text-shadow:none}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+  .btn.ghost{border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--accent)}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:20px}
 
-      .card:hover {
-        border-color: var(--accent);
-        background: #161616;
-      }
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  /* ---- music toggle ---- */
+  .bgm-btn{position:fixed;left:22px;bottom:22px;z-index:60;font:400 20px var(--font);color:var(--accent);background:rgba(5,8,6,.85);
+    border:1px solid var(--accent);border-radius:6px;padding:8px 14px;cursor:pointer;letter-spacing:.04em;text-shadow:none}
+  .bgm-btn:hover{box-shadow:0 0 18px -4px rgba(0,255,136,.6)}
+  .bgm-btn[hidden]{display:none}
+  .bgm-btn .eq{display:inline-block;width:1.1em;margin-right:.4em}
+  /* ---- Nata 2.0 chat widget ---- */
+  .nata-fab{position:fixed;right:22px;bottom:22px;z-index:60;font:400 22px var(--font);color:#031208;background:var(--accent);
+    border:0;border-radius:6px;padding:10px 18px;cursor:pointer;box-shadow:0 0 24px -4px rgba(0,255,136,.6);text-shadow:none;letter-spacing:.04em}
+  .nata-fab:hover{transform:translateY(-2px)}
+  .nata-panel{position:fixed;right:22px;bottom:22px;z-index:61;width:min(420px,calc(100vw - 24px));height:min(560px,calc(100vh - 44px));
+    display:none;flex-direction:column;background:rgba(6,10,8,.96);border:1px solid var(--accent);border-radius:8px;
+    box-shadow:0 0 40px -10px rgba(0,255,136,.5);overflow:hidden}
+  .nata-panel.open{display:flex}
+  .nata-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--accent);font-size:24px}
+  .nata-head small{color:var(--muted);font-size:18px;margin-left:6px}
+  .nata-head button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer}
+  .nata-head button:hover{color:var(--accent)}
+  .nata-note{padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(0,255,136,.07);font-size:19px;line-height:1.25;color:var(--muted)}
+  .nata-note a{color:var(--accent);text-decoration:underline}
+  .nata-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .nata-msg{max-width:88%;padding:8px 12px;border-radius:6px;font-size:21px;line-height:1.3;white-space:pre-wrap;word-wrap:break-word}
+  .nata-msg.bot{align-self:flex-start;border:1px solid var(--line);color:var(--text)}
+  .nata-msg.bot::before{content:"nata> ";color:var(--accent)}
+  .nata-msg.me{align-self:flex-end;background:rgba(0,255,136,.12);border:1px solid var(--accent2);color:var(--text)}
+  .nata-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  .nata-form input{flex:1;background:#000;border:1px solid var(--line);border-radius:6px;color:var(--text);font:400 22px var(--font);padding:8px 10px;outline:none}
+  .nata-form input:focus{border-color:var(--accent)}
+  .nata-form button{background:var(--accent);color:#031208;border:0;border-radius:6px;font:400 22px var(--font);padding:0 16px;cursor:pointer}
+  .nata-form button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
 
-      h2 { font-size: 1.4rem; margin-top: 0; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+<div class="bg-video" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="bg-poster.jpg" disablepictureinpicture>
+    <source src="bg.mp4" type="video/mp4">
+  </video>
+</div>
 
-      p { margin-bottom: 16px; font-size: 1.05rem; }
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">GKT<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-      /* Item List Styling (Partners & Collaborators) */
-      .item-group {
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #222;
-      }
-      .item-group:last-child { border-bottom: none; margin-bottom: 0; }
-      .item-name { font-weight: 600; display: block; color: var(--text); }
-      .item-focus { font-size: 0.9rem; color: var(--text-dim); display: block; }
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Computational Designer · Tensile Structure · Tinkerer · Lecturer · Researcher</div>
+    <h1>Hi, <em>Galuh Kresnadian Tedjawinata</em> here.<span class="cursor" aria-hidden="true"></span></h1>
+    <div class="chips">
+      <a class="chip" href="https://arsitektur.unpar.ac.id/tenaga-pengajar/tedjawinata/">🏛️ UNPAR Profile</a>
+      <a class="chip" href="https://arsitektur.unpar.ac.id/arsitektonik/">🏛️ Architectonic Research Group</a>
+      <a class="chip" href="https://www.linkedin.com/in/galuhkresnadian/">🔗 LinkedIn</a>
+      <a class="chip" href="https://www.youtube.com/@Pseudometrik">🔗 YouTube</a>
+    </div>
+  </div>
+</header>
 
-      /* Buttons & Links */
-      .btn-group {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 20px;
-      }
+<section id="about" class="reveal">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">An academic who practices architecture <b>through code</b>, focused on <b>computational design</b> and <b>tensile structures</b>, exploring how algorithms, AI and lightweight structures can shape the built environment.</p>
+  </div>
+</section>
 
-      .btn {
-        padding: 12px 20px;
-        border-radius: 12px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9rem;
-        transition: 0.2s;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-      }
+<section id="tools" class="reveal">
+  <div class="wrap">
+    <h2>The Tools</h2>
+    <div class="grid">
+      <a class="card" href="https://tedjawinata.github.io/TensoMatterWAPS/">
+        <span class="tag">WEB APP</span><h3>TensoMatter Web Apps</h3>
+        <p>Browser-based tools for tensile structure exploration.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://tedjawinata.github.io/ParaFEA/">
+        <span class="tag">WEB APP</span><h3>ParaFEA Web Apps</h3>
+        <p>Parametric finite element analysis in the browser.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://chatgpt.com/g/g-683996b0795c8191bfe1c5ee0115df72-nata">
+        <span class="tag">AI ASSISTANT</span><h3>Nata</h3>
+        <p>Computational AI assistant for students.</p><span class="go">Chat →</span></a>
+      <a class="card" href="https://chatgpt.com/g/g-683adc0805208191a054bef6cc2c4101-nat4">
+        <span class="tag">AI ASSISTANT</span><h3>Nat4</h3>
+        <p>AI assistant for multi-objective optimization based on NSGA-II.</p><span class="go">Chat →</span></a>
+      <a class="card" href="https://tedjawinata.github.io/karsaloka">
+        <span class="tag">WEB APP</span><h3>KarsaLoka</h3>
+        <p>Social web apps for housing users and developers, with an AI Agent as the algorithm composer.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://www.food4rhino.com/en/app/half-periodic-table">
+        <span class="tag">GRASSHOPPER</span><h3>Half Periodic Table</h3>
+        <p>Multi-tool plug-in, available on Food4Rhino.</p><span class="go">Food4Rhino →</span></a>
+      <a class="card" href="https://github.com/tedjawinata/TensoMatter">
+        <span class="tag">PLUG-IN</span><h3>TensoMatter for Grasshopper</h3>
+        <p>Open-source Grasshopper plug-in on GitHub.</p><span class="go">GitHub →</span></a>
+    </div>
+  </div>
+</section>
 
-      .btn-primary { background: var(--accent); color: #000; }
-      .btn-primary:hover { transform: scale(1.03); opacity: 0.9; }
+<section id="work" class="reveal">
+  <div class="wrap">
+    <h2>What I Do</h2>
+    <ul class="do">
+      <li><span>01</span>Parametric and computational geometry</li>
+      <li><span>02</span>Lightweight tensile and membrane structures</li>
+      <li><span>03</span>Structural performance simulation</li>
+      <li><span>04</span>Coding / scripting (C#, Python) and algorithms in architecture</li>
+    </ul>
+  </div>
+</section>
 
-      .btn-outline { border: 1px solid #333; color: var(--text); }
-      .btn-outline:hover { background: #222; border-color: var(--text-dim); }
+<section id="people" class="reveal">
+  <div class="wrap">
+    <h2>Partners</h2>
+    <div class="grid">
+      <div class="card"><h3>Anastasia Maurina, Ph.D</h3><p>Computational, Bamboo and Parametric Structure</p></div>
+      <div class="card"><h3>Dr (Cand). Alvin Fernandez Komar</h3><p>Kinetic Architecture and Structure</p></div>
+      <div class="card"><h3>Irfan Irwanuddin S.T., M.T</h3><p>LWS Design and Construction; Building Performance</p></div>
+    </div>
+    <h2 style="margin-top:60px">Current Collaborators</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">STRUCTURE</span><h3>Anastasia Maurina, Ph.D &amp; Dr (Cand). Alvin Fernandez Komar</h3><p>Computational Architectonic Structure: Bamboo, Tensile and Kinetic</p></div>
+      <div class="card"><span class="tag">SLF-BASED OPTIMIZATION</span><h3>Dr. Didit Sunartio &amp; Aldyfra Ph.D.</h3><p>SLF (Certificate of Feasibility) Based Optimization</p></div>
+      <div class="card"><span class="tag">MATERIAL</span><h3>Budianastas Prasyatama Ph.D &amp; Aldyfra Ph.D</h3><p>Filament from Plastic Bottle</p></div>
+      <div class="card"><span class="tag">HERITAGE</span><h3>Nita Dwi Estika S.T., M.T &amp; Sonia Zipora S.Ars., M.Ars</h3><p>LiDAR Scan for Heritage Building</p></div>
+      <div class="card"><span class="tag">HOUSING</span><h3>Andrew William</h3><p>KarsaLoka; Social Web Apps for Housing User and Developer, with an AI Agent as Algorithm Composer</p></div>
+    </div>
+  </div>
+</section>
 
-      .contact-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-      .contact-link:hover { border-bottom: 1px solid var(--accent); }
+<section id="contact" class="reveal">
+  <div class="wrap">
+    <h2>Say Hi!</h2>
+    <p class="lead" style="margin-bottom:28px">Want to talk research or collaboration? Reach out.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:galuh.kresnadiant@unpar.ac.id">📧 Work email</a>
+      <a class="btn ghost" href="mailto:galuhkresnadiant@gmail.com">☕ Personal email</a>
+    </div>
+  </div>
+</section>
 
-      ul { padding-left: 18px; color: var(--text-dim); }
-      li { margin-bottom: 6px; }
+<footer>
+  <div class="wrap">Built by GKT · HTML/CSS · © 2026</div>
+</footer>
 
-      footer {
-        margin-top: 80px;
-        text-align: center;
-        font-size: 0.85rem;
-        color: #444;
-      }
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button class="bgm-btn" id="bgmBtn" aria-pressed="false" aria-label="Toggle background music" hidden><span class="eq">♪</span><span id="bgmLabel">music: on</span></button>
 
-      @media (max-width: 500px) {
-        h1 { font-size: 2rem; }
-        .btn { width: 100%; justify-content: center; }
-      }
-    </style>
-  </head>
-  <body>
+<button class="nata-fab" id="nataFab" aria-label="Open chat with Nata 2.0">&gt; Nata 2.0</button>
+<div class="nata-panel" id="nataPanel" role="dialog" aria-label="Nata 2.0 chat">
+  <div class="nata-head"><span>Nata 2.0<small>(Preview)</small></span><button id="nataClose" aria-label="Close chat">[x]</button></div>
+  <div class="nata-note">Still in preview. For now, please use the full Nata assistant at
+    <a href="https://chatgpt.com/g/g-683996b0795c8191bfe1c5ee0115df72-nata" target="_blank" rel="noopener">chatgpt.com/g/…-nata</a>.</div>
+  <div class="nata-log" id="nataLog"></div>
+  <form class="nata-form" id="nataForm" autocomplete="off">
+    <input id="nataInput" type="text" placeholder="Ask about research, tools, KarsaLoka..." maxlength="1000" aria-label="Message">
+    <button type="submit" id="nataSend">send</button>
+  </form>
+</div>
 
-    <header>
-      <h1>Hi, <span class="nickname"> /Galuh Kresnadian Tedjawinata </span> here.</h1>
-      <p class="tagline">Computational Designer. Tensile Structure. Tinkerer, Lecturer and Researcher.</p>
-      
-      <div class="social-links-top">
-        <a href="https://arsitektur.unpar.ac.id/tenaga-pengajar/tedjawinata/" target="_blank" class="btn btn-outline">
-          🏛️ UNPAR Profile
-        </a>
-        <a href="https://arsitektur.unpar.ac.id/arsitektonik/" target="_blank" class="btn btn-outline">
-          🏛️ Architectonic Research Group
-        </a>
-        <a href="https://www.linkedin.com/in/galuhkresnadian/" target="_blank" class="btn btn-outline">
-          🔗 LinkedIn
-        </a>
-        <a href="https://www.youtube.com/@Pseudometrik" target="_blank" class="btn btn-outline">
-          🔗 Youtube
-        </a>
-      </div>
-    </header>
+<script>
+  // ---- Background music (put music.mp3 next to index.html) ----
+  (function(){
+    const a=document.getElementById('bgm'), btn=document.getElementById('bgmBtn'), lab=document.getElementById('bgmLabel');
+    let muted=false;
+    try{ muted = localStorage.getItem('bgmMuted')==='1'; }catch(e){}
+    a.volume=0.5;
+    function paint(){ lab.textContent = (muted||a.paused) ? 'music: off' : 'music: on'; btn.setAttribute('aria-pressed', String(!(muted||a.paused))); }
+    function save(){ try{ localStorage.setItem('bgmMuted', muted?'1':'0'); }catch(e){} }
+    function tryPlay(){ if(muted) return Promise.resolve(); return a.play().then(paint).catch(()=>{}); }
+    let ready=false;
+    function onReady(){ if(ready) return; ready=true; btn.hidden=false; paint(); tryPlay(); }
+    a.addEventListener('canplay',onReady);
+    a.addEventListener('loadeddata',onReady);
+    if(a.readyState>=2) onReady();   // already loaded before this script ran
+    a.addEventListener('error',()=>{ btn.hidden=true; });
+    // Browsers block sound until the visitor interacts, so start on the first interaction.
+    const unlock=()=>{ tryPlay().then(()=>{ if(!a.paused) off(); }); };
+    const evs=['pointerdown','keydown','touchend'];
+    function off(){ evs.forEach(e=>window.removeEventListener(e,unlock)); }
+    evs.forEach(e=>window.addEventListener(e,unlock,{passive:true}));
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(muted||a.paused){ muted=false; save(); a.play().then(paint).catch(paint); }
+      else { muted=true; save(); a.pause(); paint(); }
+    });
+    // pause when tab is hidden, resume when back
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) a.pause(); else if(!muted) a.play().then(paint).catch(()=>{}); });
+  })();
 
-    <main class="bento-grid">
-      
-      <section class="card">
-        <h2>About Me</h2>
-        <p>
-          An academic who enjoys 'tinkering' with architecture through code. My focus is on <strong>computational design</strong> and <strong>tensile structure</strong> systems.
-        </p>
-        <p>
-          I am exploring how algorithms, AI, Tensile Systems, and lightweight structures can make designs more efficient and material-saving.
-        </p>
-      </section>
+  // ---- Nata 2.0 (Preview) ----
+  // Set CHAT_ENDPOINT to your proxy URL (see nata-worker.js). It must accept POST {messages:[{role,content}]}
+  // and return JSON {reply:"..."}. While empty, the widget runs in offline preview mode.
+  const CHAT_ENDPOINT = "";
+  (function(){
+    const fab=document.getElementById('nataFab'), panel=document.getElementById('nataPanel'),
+          log=document.getElementById('nataLog'), form=document.getElementById('nataForm'),
+          input=document.getElementById('nataInput'), send=document.getElementById('nataSend');
+    const history=[];
+    function add(role,text){
+      const d=document.createElement('div'); d.className='nata-msg '+(role==='user'?'me':'bot'); d.textContent=text;
+      log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
+    }
+    function offlineReply(q){
+      q=q.toLowerCase();
+      if(/karsa|housing|rumah|perumahan/.test(q)) return "KarsaLoka is a social web app for housing users and developers, with an AI Agent as the algorithm composer. Open it from The Tools section.";
+      if(/tenso|tensile|membran/.test(q)) return "TensoMatter covers tensile structure exploration: there are web apps and a Grasshopper plug-in on GitHub. Both are in The Tools section.";
+      if(/parafea|fea|finite/.test(q)) return "ParaFEA is a parametric finite element analysis web app. You can find it in The Tools section.";
+      if(/half|periodic|food4rhino/.test(q)) return "Half Periodic Table is a multi-tool Grasshopper plug-in, available on Food4Rhino.";
+      if(/collab|partner|kolabor/.test(q)) return "Partners and current collaborators are listed in the People section of this page.";
+      if(/email|contact|kontak|hubungi/.test(q)) return "You can reach John from the Say Hi! section, with a work email and a personal email.";
+      return "I'm in offline preview mode, so I can only answer basic questions about this site (tools, KarsaLoka, collaborators, contact). The full AI agent isn't connected yet. For open questions, please use the full Nata assistant on ChatGPT: https://chatgpt.com/g/g-683996b0795c8191bfe1c5ee0115df72-nata";
+    }
+    async function ask(){
+      if(!CHAT_ENDPOINT){ await new Promise(r=>setTimeout(r,500)); return offlineReply(history[history.length-1].content); }
+      const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(),30000);
+      try{
+        const res=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({messages:history.slice(-12)}),signal:ctrl.signal});
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        const data=await res.json();
+        return String(data.reply||'(no reply)');
+      } finally { clearTimeout(t); }
+    }
+    function open(){ panel.classList.add('open'); fab.style.display='none'; input.focus(); }
+    function close(){ panel.classList.remove('open'); fab.style.display=''; }
+    fab.addEventListener('click',open);
+    document.getElementById('nataClose').addEventListener('click',close);
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+    add('assistant',"Hi, I'm Nata 2.0 (Preview). I'm still in preview, so for now please use the full Nata assistant on ChatGPT (link above). I can answer basic questions about this site here.");
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const text=input.value.trim(); if(!text) return;
+      input.value=''; add('user',text); history.push({role:'user',content:text});
+      send.disabled=true; const pending=add('assistant','...');
+      try{ const reply=await ask(); pending.textContent=reply; history.push({role:'assistant',content:reply}); }
+      catch(err){ pending.textContent="Sorry, I couldn't reach the agent. Please try again in a moment."; }
+      send.disabled=false; log.scrollTop=log.scrollHeight; input.focus();
+    });
+  })();
 
-      <section class="card">
-        <h2>The Tools</h2>
-        <p>Building an ecosystem to simplify parametric architecture exploration:</p>
-        
-        <div class="btn-group">
-          <a href="https://tedjawinata.github.io/TensoMatterWAPS/" target="_blank" class="btn btn-primary">
-            🚀 TensoMatter Web Apps
-          </a>
-          <a href="https://tedjawinata.github.io/ParaFEA/" target="_blank" class="btn btn-primary">
-            🚀 ParaFEA Web Apps
-          </a>
-          <a href="https://www.food4rhino.com/en/app/half-periodic-table" target="_blank" class="btn btn-primary">
-            🧪 Half Periodic Table (Food4Rhino)
-          </a>
-          <a href="https://github.com/tedjawinata/TensoMatter" target="_blank" class="btn btn-outline">
-            📦 TensoMatter Grasshopper Plug-In
-          </a>
-          <a href="https://chatgpt.com/g/g-683996b0795c8191bfe1c5ee0115df72-nata" target="_blank" class="btn btn-outline">
-            📦 Nata (Computational AI Assistants for Students)
-          </a>
-          <a href="https://chatgpt.com/g/g-683adc0805208191a054bef6cc2c4101-nat4" target="_blank" class="btn btn-outline">
-            📦 Nat4 (AI Assistants for Multi Objective Optimization based on NSGA II)
-          </a>
-        </div>
-      </section>
+  // slow-motion background (0.5 = half speed)
+  const bgv = document.querySelector('.bg-video video');
+  if (bgv) { bgv.playbackRate = 0.5; bgv.addEventListener('loadedmetadata', () => bgv.playbackRate = 0.5); }
 
-      <section class="card">
-        <h2>What I Do</h2>
-        <ul>
-          <li>Parametric & Computational Geometry</li>
-          <li>Structural performance simulation</li>
-          <li>Lightweight structures (Tensile & Membrane)</li>
-          <li>AI-assisted design workflows (BIM + AI)</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h2>Partner</h2>
-        <div class="item-group">
-          <span class="item-name">Anastasia Maurina, Ph.D</span>
-          <span class="item-focus">Computational, Bamboo and Parametric Structure</span>
-        </div>
-        <div class="item-group">
-          <span class="item-name">Dr (Cand). Alvin Fernandez Komar</span>
-          <span class="item-focus">Kinetic Architecture and Structure</span>
-        </div>
-        <div class="item-group">
-          <span class="item-name">Irfan Irwanuddin S.T., M.T</span>
-          <span class="item-focus">LWS Design and Construction; Building Performance</span>
-        </div>        
-      </section>
-
-      <section class="card">
-        <h2>Current Collaborators</h2>
-        
-        <div class="item-group">
-          <span class="item-name">Dr. Didit Sunartio & Aldyfra Ph.D.</span>
-          <span class="item-focus">SLF (Certificate of Feasibility) Based Optimization</span>
-        </div>
-
-        <div class="item-group">
-          <span class="item-name">Budianastas Prasyatama Ph.D & Aldyfra Ph.D</span>
-          <span class="item-focus">Filament from Plastic Bottle</span>
-        </div>
-
-        <div class="item-group">
-          <span class="item-name">Nita Dwi Estika S.T., M.T</span>
-          <span class="item-focus">LiDAR Scan for Heritage Building</span>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Say Hi!</h2>
-        <p>Want to discuss research or collaboration? Contact me at:</p>
-        <p>
-          📧 <a href="mailto:galuh.kresnadiant@unpar.ac.id" class="contact-link">Work Email</a><br>
-          ☕ <a href="mailto:galuhkresnadiant@gmail.com" class="contact-link">Personal Email</a>
-        </p>
-      </section>
-
-    </main>
-
-    <footer>
-      Built by GKT and Simple HTML/CSS/ @2026
-    </footer>
-
-  </body>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
 </html>
