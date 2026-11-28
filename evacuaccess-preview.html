@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvacuAccess — Screenshots</title>
+<meta name="description" content="Screenshots and usage walkthrough of EvacuAccess, a building fire evacuation simulator. HKI registration in progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050505;--panel:#0d110f;--line:#1c2a22;--text:#d9f5e6;--muted:#7fa592;--accent:#00ff88;--accent2:#00b865;
+        --font:"VT323","Courier New",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:22px/1.5 var(--font);letter-spacing:.02em;text-shadow:0 0 6px rgba(0,255,136,.18);
+    background-image:radial-gradient(600px 400px at 15% 0%,rgba(0,255,136,.10),transparent 70%),radial-gradient(700px 500px at 90% 10%,rgba(0,255,136,.06),transparent 70%);
+    background-attachment:fixed}
+  body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px);mix-blend-mode:multiply}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .back{display:inline-block;margin:28px 0 0;color:var(--muted);font-size:20px}
+  .back:hover{color:var(--accent)}
+  header{padding:40px 0 30px}
+  .eyebrow{color:var(--accent);font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+  .eyebrow::before{content:"> "}
+  h1{font-weight:400;font-size:clamp(46px,8vw,84px);line-height:1;color:var(--accent);text-shadow:0 0 18px rgba(0,255,136,.55);margin:16px 0}
+  .lead{font-size:26px;color:var(--muted);max-width:720px}
+  .notice{margin:26px 0 0;padding:14px 18px;border:1px solid var(--accent2);border-radius:8px;background:rgba(0,255,136,.07);font-size:22px}
+  .notice b{color:var(--accent);font-weight:400}
+  h2{font:400 22px/1 var(--font);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:60px 0 24px;text-shadow:0 0 10px rgba(0,255,136,.5)}
+  h2::before{content:"## ";opacity:.6}
+  .steps{list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:24px}
+  .steps li::before{content:counter(s,decimal-leading-zero);color:var(--accent);font-size:20px;padding-top:3px}
+  figure{margin:0 0 34px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.25s}
+  figure:hover{border-color:var(--accent);box-shadow:0 0 30px -12px rgba(0,255,136,.5)}
+  figure button{display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:16px 20px}
+  figcaption b{display:block;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:4px}
+  figcaption span{color:var(--muted);font-size:21px}
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:20px;margin-top:40px}
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:100%;border:1px solid var(--accent);border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&lt; back to home</a>
+
+  <header>
+    <div class="eyebrow">Product · Web App · HKI in progress</div>
+    <h1>EvacuAccess</h1>
+    <p class="lead">A building fire evacuation simulator: draw the floor plan, place the fire, and watch occupants evacuate through the stairs and the fire-fighting lift.</p>
+    <p class="notice"><b>Note:</b> EvacuAccess is still in the process of HKI (intellectual property) registration. This page shows screenshots of the interface and how it is used. The application itself is not publicly shared yet.</p>
+  </header>
+
+  <section>
+    <h2>How it is used</h2>
+    <ol class="steps">
+      <li>Set the simulation parameters: number of occupants, the floor where the fire starts, smoke spread (slows occupants down) and the fire lift speed.</li>
+      <li>Optionally edit the 2D floor plan of any floor: draw walls, erase walls, or clear all walls on that floor.</li>
+      <li>Place the fire point on the floor plan.</li>
+      <li>Press <em style="font-style:normal;color:var(--accent)">Mulai Simulasi</em> (Start Simulation) and follow the 3D axonometric view and the 2D floor plan in real time.</li>
+      <li>Read the real-time statistics: simulation time, total occupants, successful evacuations, trapped or fainted occupants, and fire-brigade status. Use Reset to start over.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+
+    <figure>
+      <button type="button" data-zoom><img src="img/evacuaccess-1-awal.jpg" alt="EvacuAccess initial screen with 30 occupants spread across six floors" loading="lazy"></button>
+      <figcaption><b>1. Initial view</b><span>Editor tools and parameters on the left, the 3D axonometric building in the middle and the 2D floor plan (floor L4) on the right.</span></figcaption>
+    </figure>
+
+    <figure>
+      <button type="button" data-zoom><img src="img/evacuaccess-2-editor.jpg" alt="EvacuAccess floor plan editor with a drawn wall and a fire point" loading="lazy"></button>
+      <figcaption><b>2. Floor plan editor</b><span>Walls drawn on floor L4 and the fire point placed. The walls appear in both the 2D plan and the 3D view and affect the occupants' paths.</span></figcaption>
+    </figure>
+
+    <figure>
+      <button type="button" data-zoom><img src="img/evacuaccess-3-berjalan.jpg" alt="EvacuAccess simulation running at 3.5 seconds" loading="lazy"></button>
+      <figcaption><b>3. Simulation running</b><span>Status changes to "Berjalan" (running). Occupants head for the stairway while the fire lift moves toward the fire floor.</span></figcaption>
+    </figure>
+
+    <figure>
+      <button type="button" data-zoom><img src="img/evacuaccess-4-pemadam.jpg" alt="EvacuAccess at 11.5 seconds with the fire brigade arrived at floor 4" loading="lazy"></button>
+      <figcaption><b>4. Fire brigade arrives</b><span>The lift reaches the fire floor ("Tiba di Lantai 4") while evacuation continues and the counter of successful evacuations rises.</span></figcaption>
+    </figure>
+
+    <figure>
+      <button type="button" data-zoom><img src="img/evacuaccess-5-hasil.jpg" alt="EvacuAccess result with all 30 occupants evacuated at 32 seconds" loading="lazy"></button>
+      <figcaption><b>5. Result</b><span>In this example run all 30 occupants evacuated after 32.0 seconds, with none trapped or fainted. Results change with the floor plan, smoke and fire settings.</span></figcaption>
+    </figure>
+  </section>
+
+  <footer>EvacuAccess · HKI registration in progress · © 2026</footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{
+    const i=b.querySelector('img'); lbImg.src=i.src; lbImg.alt=i.alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
